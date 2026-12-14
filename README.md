@@ -6,10 +6,18 @@ Harness engineer. I ship the loop that ships features.
 
 ```mermaid
 flowchart LR
-    A[Contract<br/>goal-contract] --> B[Dispatch<br/>delm]
-    B --> C[Run]
-    C --> D[Guardian<br/>goal-guardian]
-    D -->|verdict + hash| E[Ledger row<br/>demo-ledger]
+    A[Contract<br/>goal-contract]:::goal --> B[Dispatch<br/>delm]:::worker
+    B --> C[Run]:::neutral
+    C --> D[Guardian<br/>goal-guardian]:::worker
+    D -->|verdict + hash| E[Ledger row<br/>demo-ledger]:::board
+
+    classDef goal fill:#4f46e5,stroke:#4338ca,color:#fff
+    classDef worker fill:#2563eb,stroke:#1d4ed8,color:#fff
+    classDef board fill:#475569,stroke:#334155,color:#fff
+    classDef neutral fill:#e2e8f0,stroke:#94a3b8,color:#0f172a
+
+    linkStyle default stroke:#64748b,stroke-width:1.5px
+    linkStyle 3 stroke:#16a34a,stroke-width:2px
 ```
 
 ## Artifacts
@@ -32,14 +40,21 @@ A wave runs a small crew per task — the worker never grades its own work.
 
 ```mermaid
 flowchart LR
-    W[worker] --> TL[tests]
-    W --> GL[git]
-    W --> SK[skeptic]
-    TL --> CN[consensus]
+    W[worker]:::worker --> TL[tests]:::lens
+    W --> GL[git]:::lens
+    W --> SK[skeptic]:::lens
+    TL --> CN[consensus]:::consensus
     GL --> CN
     SK --> CN
-    CN --> SY[synthesize]
-    SY --> LN[learn]
+    CN --> SY[synthesize]:::consensus
+    SY --> LN[learn]:::learn
+
+    classDef worker fill:#2563eb,stroke:#1d4ed8,color:#fff
+    classDef lens fill:#d97706,stroke:#b45309,color:#fff
+    classDef consensus fill:#7c3aed,stroke:#6d28d9,color:#fff
+    classDef learn fill:#db2777,stroke:#be185d,color:#fff
+
+    linkStyle default stroke:#64748b,stroke-width:1.5px
 ```
 
 ## Use it with your harness
