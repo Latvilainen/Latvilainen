@@ -26,6 +26,22 @@ flowchart LR
   for agent crews. Charter-first; the engine follows. Never holds your
   keys.
 
+## The cast
+
+A wave runs a small crew per task — the worker never grades its own work.
+
+```mermaid
+flowchart LR
+    W[worker] --> TL[tests]
+    W --> GL[git]
+    W --> SK[skeptic]
+    TL --> CN[consensus]
+    GL --> CN
+    SK --> CN
+    CN --> SY[synthesize]
+    SY --> LN[learn]
+```
+
 ## Use it with your harness
 
 Three steps, stdlib Python, no framework:
