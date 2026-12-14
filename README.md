@@ -31,8 +31,8 @@ flowchart LR
 - **[demo-ledger](https://github.com/Latvilainen/demo-ledger)** — one row
   per run, no exceptions. The format is the product.
 - **[delm](https://github.com/Latvilainen/delm)** — the decision protocol
-  for agent crews. Charter-first; the engine follows. Never holds your
-  keys.
+  for agent crews: board, claims, verify lenses, receipts, spend guard,
+  decider interface, pi dispatch. Never holds your keys.
 
 ## The cast
 
