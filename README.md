@@ -14,6 +14,9 @@ Harness engineer. I ship the loop that ships features.
   dispatched.
 - **[demo-ledger](https://github.com/Latvilainen/demo-ledger)** — one row
   per run, no exceptions. The format is the product.
+- **[delm](https://github.com/Latvilainen/delm)** — the decision protocol
+  for agent crews. Charter-first; the engine follows. Never holds your
+  keys.
 
 ## Practice
 
