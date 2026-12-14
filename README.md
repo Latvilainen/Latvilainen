@@ -4,6 +4,14 @@ Harness engineer. I ship the loop that ships features.
 
 **Contracts → verifier gates → runs → one ledger row per run.**
 
+```mermaid
+flowchart LR
+    A[Contract<br/>goal-contract] --> B[Dispatch<br/>delm]
+    B --> C[Run]
+    C --> D[Guardian<br/>goal-guardian]
+    D -->|verdict + hash| E[Ledger row<br/>demo-ledger]
+```
+
 ## Artifacts
 
 - **[goal-guardian](https://github.com/Latvilainen/goal-guardian)** —
