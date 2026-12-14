@@ -26,6 +26,32 @@ flowchart LR
   for agent crews. Charter-first; the engine follows. Never holds your
   keys.
 
+## Use it with your harness
+
+Three steps, stdlib Python, no framework:
+
+```bash
+# 1. write the contract — exact files, verifyCmds with expected output
+#    (template: goal-contract) -> goal.json
+
+# 2. run the guardian — exit 0 pass, 1 code failure, 2 infra failure
+python3 scripts/wave_guardian.py --goals goal.json   # from a goal-guardian checkout
+
+# 3. one ledger row, verdict_hash included
+python3 scripts/fast_goal_closeout.py \
+  --goal goal.json --run-id run-001 --ledger LEDGER.md
+```
+
+**Works with any loop** — no framework to adopt. The guardian is stdlib
+Python 3.10+, zero dependencies, no network: anything that can run a shell
+command can call it (Claude Code, a cron script, CI, your own runner). The
+gates are whatever you write — `pytest`, `grep`, `curl`, a build command:
+anything with an exit code or an output string.
+
+[delm](https://github.com/Latvilainen/delm) is the one runtime-coupled
+artifact: the orchestration engine is built on
+[pi](https://github.com/earendil-works/pi) (Node ≥22).
+
 ## Practice
 
 - Contracts name exact files and machine-checkable expectations. No
